@@ -11,7 +11,6 @@
     </a>
 </div>
 
-{{-- Form Pencarian, Filter & Sort --}}
 <div class="card shadow-sm mb-3">
     <div class="card-body py-3">
         <form action="{{ url()->current() }}" method="GET" class="row g-2 align-items-center">
@@ -68,7 +67,7 @@
                 <thead>
                     <tr>
                         <th class="ps-3" style="width: 50px;">No</th>
-                        {{-- TODO 9: Tambahkan header kolom Sampul --}}
+                        <th style="width: 75px;">Sampul</th>
                         <th>Judul Buku</th>
                         <th>Penulis</th>
                         <th>Penerbit</th>
@@ -81,7 +80,15 @@
                     @forelse($buku as $index => $item)
                         <tr>
                             <td class="ps-3 text-muted">{{ $buku->firstItem() + $index }}</td>
-                            {{-- TODO 9: Tampilkan thumbnail sampul buku ($item->cover) jika ada menggunakan asset('storage/' . $item->cover) --}}
+                            <td>
+                                @if($item->cover)
+                                    <img src="{{ asset('storage/' . $item->cover) }}" alt="{{ $item->judul }}" class="rounded shadow-sm" style="width: 45px; height: 60px; object-fit: cover;">
+                                @else
+                                    <div class="bg-light text-muted border rounded d-flex align-items-center justify-content-center" style="width: 45px; height: 60px; font-size: 10px;">
+                                        No Cover
+                                    </div>
+                                @endif
+                            </td>
                             <td class="fw-semibold text-dark">{{ $item->judul }}</td>
                             <td>{{ $item->penulis }}</td>
                             <td>{{ $item->penerbit }}</td>
